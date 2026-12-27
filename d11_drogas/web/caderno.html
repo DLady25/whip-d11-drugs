@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- d11_drogas: as 4 folhas vivas do caderno 3D (esquerda, direita, frente e verso da que vira), numa textura so. client/lab_caderno.lua -->
+<html><head><meta charset="utf-8"><style>
+html, body { margin: 0; width: 1536px; height: 2172px; overflow: hidden; background: #f0e8d2; }
+canvas { position: absolute; } #E, #F { left: 0; } #D, #V { left: 768px; } #E, #D { top: 0; } #F, #V { top: 1086px; }
+#cur { position: absolute; width: 3px; border-radius: 1px; background: #9e1624; animation: p 1.06s steps(1) infinite; } #cur[hidden] { display: none; } @keyframes p { 50% { opacity: 0; } }
+</style></head><body>
+<canvas id="E" width="768" height="1086"></canvas><canvas id="D" width="768" height="1086"></canvas><canvas id="F" width="768" height="1086"></canvas><canvas id="V" width="768" height="1086"></canvas><div id="cur" hidden></div>
+<script src="idioma.js"></script><script src="caderno_folha.js"></script><script>
+const RES = location.hostname.replace(/^cfx-nui-/, '') || 'd11_drogas', im = {}, $ = i => document.getElementById(i);
+const diz = d => fetch(`https://${RES}/cadFolha`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }).catch(() => {});
+window.addEventListener('message', e => {
+  const m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data || {};
+  for (const q in m.pinta || {}) cfPagina($(q).getContext('2d'), q, m.pinta[q], im);
+  if (m.cur !== undefined) {
+    const c = $('cur'); c.hidden = !m.cur;
+    if (m.cur) { c.style.left = `${(m.cur.q === 'D' ? 768 : 0) + m.cur.x / 2}px`; c.style.top = `${(CF.T0 + m.cur.l * CF.LIN - (m.cur.alto || 68)) / 2}px`; c.style.height = `${(m.cur.alto || 68) / 2 + 3}px`; c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; }
+  }
+  if (m.id) requestAnimationFrame(() => requestAnimationFrame(() => diz({ pintou: m.id })));
+});
+Promise.all([idiomaPronto, document.fonts.ready, ...['papel_e1', 'papel_e2', 'papel_d1', 'papel_d2', 'mancha1', 'mancha2', 'mancha3', 'tira', 'tira_m'].map(n => new Promise(r => {
+  const i = new Image(); i.onload = () => { im[n] = i; r(); }; i.onerror = r; i.src = `caderno/${n}.webp`; }))]).then(() => { window.pronto = true; diz({ pronto: true }); });
+</script></body></html>

@@ -1,0 +1,14 @@
+* text=auto
+*.patch -text
+*.png binary
+*.webp binary
+*.jpg binary
+*.ogg binary
+*.ydr binary
+*.ytd binary
+*.ytyp binary
+*.ybn binary
+*.ycd binary
+*.ydd binary
+*.yft binary
+*.ypt binary

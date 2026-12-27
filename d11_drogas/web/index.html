@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>d11_drogas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- cartao da planta / do varal (estilo B claro, spec §14.1-14.2) -->
+<div id="card" class="card" hidden>
+  <div class="hd"><i id="cor" class="cor"></i><span id="titulo"></span><small id="sub"></small></div>
+  <div class="bd" id="corpo"></div>
+</div>
+
+<!-- lista de galhos para pendurar (modo cavalete, spec §14.8) -->
+<div id="lista" class="card lista" hidden>
+  <div class="hd"><span id="listaT"></span><button id="listaX">Fechar</button></div>
+  <div class="bd" id="listaC"></div>
+</div>
+
+<!-- nota do solo enquanto o fantasma da semente esta na mao (spec §23.5) -->
+<div id="solo" class="solo" hidden></div>
+
+<!-- modo inspecionar (spec §14.3): tudo 3D no jogo; aqui so a ajuda e a barra de segurar -->
+<div id="insp" hidden><div id="ajuda" class="ajuda"></div></div>
+<div id="viagem" hidden></div>
+<div id="gato" hidden></div>
+<!-- prensa, maquina de resina, separador e bandeja de bolar: escolher a carga -->
+<div id="maq" hidden>
+  <div class="card lista"><div class="hd"><span id="maqS">Seus buds</span></div><div class="bd" id="maqL"></div></div>
+  <div class="card cav maqc"><div class="hd"><i class="cor" id="maqCor"></i><span id="maqT"></span><button id="maqX">Fechar</button></div><div class="bd" id="maqC"></div></div>
+</div>
+<!-- controle: onde esta a mao (bandeja) ou a mira (planta) -->
+<i id="mesaM" hidden></i>
+<!-- bandeja de bolar: guia em cima dela e o que fazer -->
+<div id="mesa" hidden><svg id="mesaG"></svg><div class="ajuda" id="mesaA"></div></div>
+<!-- prensa: apertar o E ate a alavanca descer -->
+<div id="forca" hidden><div class="caixa"><svg viewBox="16 16 168 168">
+<defs><filter id="fbrilho" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<circle class="aro escuro" cx="100" cy="100" r="50"/><circle class="aro" cx="100" cy="100" r="50"/>
+<path class="faixa" id="forcaA"/>
+<circle class="aro escuro" cx="100" cy="100" r="72"/><circle class="aro tempo" id="forcaT" cx="100" cy="100" r="72" pathLength="1" stroke-dasharray="1 1" transform="rotate(-90 100 100)"/>
+<g id="forcaK"><circle class="bola" cx="100" cy="100" r="24"/><text x="100" y="101">E</text><image href="" x="70" y="70" width="60" height="60"/></g></svg>
+<div class="leg"><span id="forcaL"></span><small id="forcaR"></small></div></div></div>
+<!-- lab: termometro do cozimento, ao lado do bequer -->
+<!-- pontos de agua (so admin) -->
+<div id="aguaAdm" class="card" hidden><div class="hd"><i class="cor" style="background:#3c9bd6"></i><span>Pontos de água</span><button id="aguaX">Fechar</button></div><div class="bd" id="aguaC"></div></div>
+<!-- receita usada: post-it abaixo do radar -->
+<div id="postit" hidden></div>
+<!-- lab: quimica v2 (tudo 3D no jogo; aqui o anel da gota, preso na ponta do conta-gotas, e as teclas) -->
+<div id="labq" hidden>
+  <div id="labqAnel" hidden><svg viewBox="-60 -60 120 120"><circle class="sombra" r="24"/><circle class="alvo" r="24"/><circle class="fecha" id="labqF" r="24"/><circle class="miolo" r="17"/><text id="labqT" y="1"></text></svg></div>
+  <div class="ajuda" id="labqA"><b id="labqN"></b><span id="labqG"></span><span id="labqC"></span></div>
+  <div id="labqP" hidden><i></i><span></span></div>
+</div>
+<!-- lab: caderno do cozinheiro (o que aparece e o caderno 3D; aqui so o mouse e o teclado) -->
+<div id="caderno" hidden><textarea id="cadT" spellcheck="false" autocomplete="off"></textarea></div>
+<script src="idioma.js"></script>
+<script>idiomaAbre(['caderno_folha.js', 'app.js', 'caderno.js']);</script>
+</body>
+</html>
