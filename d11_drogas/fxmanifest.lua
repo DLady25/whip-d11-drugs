@@ -5,7 +5,7 @@ lua54 'yes'
 name 'd11_drogas'
 author 'D11'
 description 'D11 drugs for WHIP: weed, Bala Gato candy lab and mushrooms, with hands-on 3D scenes. Each one can be turned off.'
-version '0.71.0'   -- historico: CHANGELOG.md
+version '0.71.1'   -- historico: CHANGELOG.md
 
 -- Spec: WHIP_LEGACY/docs/SPEC-DROGAS-D11.md. Frente: docs/frentes/crime-drogas.md.
 -- 0.1.0 (D1): plantar, cuidar, sinais, colher, varal, aparar, pote, embalar. /drogasprops = vitrine de props (admin).

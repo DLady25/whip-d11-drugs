@@ -1601,7 +1601,7 @@ Whip.register(function()
         params = { { 'id', 'id', 1, 2147483647 }, { 'acao', 'enum', C.Lab.quim.acoes }, { 'a', 'string', 16 }, { 'v', 'int', 0, 1962800 } } },
         function(src, _, id, acao, a, v) if pronto then S.labQ(src, id, acao, a, v) end end)
     Whip.core:SecureEvent('d11_drogas:labPasso', { rateLimit = 100, burst = 10,
-        params = { { 'id', 'id', 1, 2147483647 }, { 'k', 'int', 0, 20 }, { 'z', 'enum', { 'off', 'under', 'in', 'over' } } } },
+        params = { { 'id', 'id', 1, 2147483647 }, { 'k', 'int', 0, 20 } } },
         function(src, _, id, k) S.labPasso(src, id, k) end)
     Whip.core:SecureEvent('d11_drogas:labJanela', { rateLimit = 600, params = { { 'janela', 'string', 64 } } },   -- duto do exaustor numa janela
         function(src, _, jid) if pronto then S.labJanela(src, jid) pcall(salvar) end end)

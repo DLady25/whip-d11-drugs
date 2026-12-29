@@ -241,7 +241,7 @@ AddEventHandler('playerDropped', function() S.abLarga(source) end)
 -- ------------------------------------------------------------------ pontos de agua marcados por admin (/drogasagua)
 local pontos = {}   -- [id] = { nome, x, y, z, h }
 local function lista() local t = {} for id, p in pairs(pontos) do t[#t + 1] = { id = id, nome = p.nome, x = p.x, y = p.y, z = p.z, h = p.h } end table.sort(t, function(a, b) return a.id < b.id end) return t end
-local function admin(src) return src ~= 0 and IsPlayerAceAllowed(src, C.Admin) == true end
+local function admin(src) return src ~= 0 and IsPlayerAceAllowed(src, C.Admin) end   -- devolve 1 ou false no jogo, nunca true
 local function nomeDe(s) s = tostring(s or ''):gsub('[%c<>]', ''):sub(1, 40) return s:match('%S') and s or _T('Ponto de água') end
 
 local acoesAdmin = {}
